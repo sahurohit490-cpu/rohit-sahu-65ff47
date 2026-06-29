@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohit Sahu — Designer</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --border: #e8e6e0;
+      --text: #1a1a18;
+      --muted: #888780;
+      --subtle: #f1efe8;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+    }
+    .nav-logo { font-size: 15px; font-weight: 500; letter-spacing: 0.03em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 14px; color: var(--muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2.5rem 4.5rem;
+      max-width: 760px;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2rem;
+      line-height: 1.75;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+    .hero-cta:hover { border-color: var(--text); }
+
+    /* SECTIONS */
+    .section { padding: 3.5rem 2.5rem; border-bottom: 0.5px solid var(--border); }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* WORK GRID */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 600px) { .work-grid { grid-template-columns: 1fr; } }
+    .work-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .work-card:hover { border-color: #b4b2a9; }
+    .work-thumb {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .thumb-icon {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .t1 { background: #EEEDFE; } .t1 .thumb-icon { background: #AFA9EC; color: #3C3489; }
+    .t2 { background: #E1F5EE; } .t2 .thumb-icon { background: #9FE1CB; color: #0F6E56; }
+    .t3 { background: #FAECE7; } .t3 .thumb-icon { background: #F0997B; color: #993C1D; }
+    .t4 { background: #E6F1FB; } .t4 .thumb-icon { background: #B5D4F4; color: #185FA5; }
+    .work-meta { padding: 1rem 1.25rem; }
+    .work-meta h3 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .work-meta p { font-size: 12px; color: var(--muted); }
+
+    /* SKILLS */
+    .skills-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-pill {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 99px;
+      padding: 5px 14px;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-text p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+    .stat-col { display: flex; flex-direction: column; gap: 1.5rem; }
+    .stat { border-left: 2px solid var(--border); padding-left: 1rem; }
+    .stat-num { font-size: 30px; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 2px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .contact-left h2 {
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .contact-left p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+    .contact-meta { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-meta-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; color: var(--muted);
+    }
+    .contact-meta-item span { color: var(--text); font-weight: 500; }
+    .contact-icon {
+      width: 32px; height: 32px;
+      background: var(--subtle);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+
+    /* FORM */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+    input, textarea, select {
+      width: 100%;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #888780; }
+    textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 24px;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .submit-btn:hover { opacity: 0.8; }
+    .form-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
+    .success-msg {
+      display: none;
+      background: #EAF3DE;
+      border: 0.5px solid #C0DD97;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #3B6D11;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-left { font-size: 13px; color: var(--muted); }
+    .social-links { display: flex; gap: 1.5rem; list-style: none; }
+    .social-links a { font-size: 13px; color: var(--muted); transition: color 0.2s; }
+    .social-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Rohit Sahu</span>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-tag">Product &amp; Visual Designer</span>
+  <h1>Crafting digital<br>experiences that <em>feel</em><br>effortless.</h1>
+  <p>I help startups and studios design interfaces people actually enjoy. Based in Bengaluru — working globally.</p>
+  <a href="#work" class="hero-cta">View selected work →</a>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <p class="section-label">Selected Work</p>
+  <div class="work-grid">
+    <div class="work-card t1">
+      <div class="work-thumb t1">
+        <div class="thumb-icon">&#9783;</div>
+      </div>
+      <div class="work-meta">
+        <h3>Pulse — Analytics Dashboard</h3>
+        <p>SaaS · Product Design · 2024</p>
+      </div>
+    </div>
+    <div class="work-card t2">
+      <div class="work-thumb t2">
+        <div class="thumb-icon">&#9752;</div>
+      </div>
+      <div class="work-meta">
+        <h3>Forma — E-commerce Rebrand</h3>
+        <p>Retail · Brand &amp; UX · 2024</p>
+      </div>
+    </div>
+    <div class="work-card t3">
+      <div class="work-thumb t3">
+        <div class="thumb-icon">&#9993;</div>
+      </div>
+      <div class="work-meta">
+        <h3>Relay — Messaging App</h3>
+        <p>Mobile · iOS Design · 2023</p>
+      </div>
+    </div>
+    <div class="work-card t4">
+      <div class="work-thumb t4">
+        <div class="thumb-icon">&#9711;</div>
+      </div>
+      <div class="work-meta">
+        <h3>Arc — Design System</h3>
+        <p>Enterprise · Systems Design · 2023</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section">
+  <p class="section-label">Skills &amp; Tools</p>
+  <div class="skills-row">
+    <span class="skill-pill">Figma</span>
+    <span class="skill-pill">Prototyping</span>
+    <span class="skill-pill">User Research</span>
+    <span class="skill-pill">Design Systems</span>
+    <span class="skill-pill">UI Animation</span>
+    <span class="skill-pill">Accessibility</span>
+    <span class="skill-pill">Framer</span>
+    <span class="skill-pill">Typography</span>
+    <span class="skill-pill">Brand Identity</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <p class="section-label">About</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a designer with 6 years of experience working across product, brand, and systems design. I care deeply about the small details — the ones users notice without knowing why something just <em>feels</em> right.</p>
+      <p>Previously at Studio Mono, Arkia, and two early-stage startups. Now available for freelance projects and collaborations.</p>
+    </div>
+    <div class="stat-col">
+      <div class="stat">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Years of experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Projects delivered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Clients globally</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <p class="section-label">Contact</p>
+  <div class="contact-grid">
+    <div class="contact-left">
+      <h2>Let's build something great.</h2>
+      <p>Open for freelance work starting August 2026. Whether it's a product, a brand, or something in between — reach out and let's talk.</p>
+      <div class="contact-meta">
+        <div class="contact-meta-item">
+          <div class="contact-icon">✉</div>
+          <div>Email <br><span>rohit@rohitsahu.design</span></div>
+        </div>
+        <div class="contact-meta-item">
+          <div class="contact-icon">&#9906;</div>
+          <div>Based in <br><span>Bengaluru, India</span></div>
+        </div>
+        <div class="contact-meta-item">
+          <div class="contact-icon">&#9679;</div>
+          <div>Availability <br><span>August 2026 onwards</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div id="success-msg" class="success-msg">Message sent — I'll get back to you within 1–2 business days.</div>
+      <div class="contact-form" id="contact-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="fname">Name</label>
+            <input type="text" id="fname" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" placeholder="you@company.com" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="ftype">Project type</label>
+          <select id="ftype">
+            <option value="" disabled selected>Select a type</option>
+            <option>Product design</option>
+            <option>Brand identity</option>
+            <option>Design system</option>
+            <option>UX research</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fmsg">Message</label>
+          <textarea id="fmsg" placeholder="Tell me about your project..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit()">Send message →</button>
+        <p class="form-note">I typically reply within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-left">© 2026 Rohit Sahu</span>
+  <ul class="social-links">
+    <li><a href="#">Dribbble</a></li>
+    <li><a href="#">Behance</a></li>
+    <li><a href="#">LinkedIn</a></li>
+  </ul>
+</footer>
+
+<script>
+  function handleSubmit() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const msg = document.getElementById('fmsg').value.trim();
+    if (!name || !email || !msg) {
+      alert('Fill in your name, email, and message to send.');
+      return;
+    }
+    document.getElementById('contact-form').style.display = 'none';
+    const s = document.getElementById('success-msg');
+    s.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
